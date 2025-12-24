@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prueba Carta</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #a0d8f1;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  #sobre {
+    font-size: 8vw;
+    cursor: pointer;
+    transition: transform 1s;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 4vw;
+    cursor: pointer;
+    border-radius: 10px;
+    border: none;
+    background-color: #ff6f61;
+    color: white;
+    display: none;
+  }
+
+  #pinoSalto, #santa, #regaloFinal {
+    font-size: 10vw;
+    display: none;
+    margin-top: 15px;
+  }
+
+  @keyframes brincar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+  }
+
+  #carta {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 4vw;
+  }
+</style>
+</head>
+<body>
+
+<div id="sobre">📩</div>
+<button id="abrirCartaBtn">abre tu carta mi niña😿🫶💕</button>
+<div id="pinoSalto">🌲</div>
+<div id="santa">🎅</div>
+<div id="regaloFinal">🎁</div>
+
+<div id="carta">
+  Querida Celeste,<br><br>
+  ¡Feliz Navidad! 🎄✨<br>
+  Espero que tengas un día lleno de alegría y magia.<br><br>
+  😍💖🐶🎁🎅🌲
+</div>
+
+<script>
+const sobre = document.getElementById('sobre');
+const abrirCartaBtn = document.getElementById('abrirCartaBtn');
+const pinoSalto = document.getElementById('pinoSalto');
+const santa = document.getElementById('santa');
+const regaloFinal = document.getElementById('regaloFinal');
+const carta = document.getElementById('carta');
+
+sobre.addEventListener('click', () => {
+  sobre.style.transform = 'scaleY(0)';
+  setTimeout(() => {
+    sobre.style.display = 'none';
+    abrirCartaBtn.style.display = 'block';
+  }, 1000);
+});
+
+abrirCartaBtn.addEventListener('click', () => {
+  abrirCartaBtn.style.display = 'none';
+  pinoSalto.style.display = 'inline-block';
+  santa.style.display = 'inline-block';
+  pinoSalto.style.animation = 'brincar 1s infinite';
+  santa.style.animation = 'brincar 1s infinite';
+
+  setTimeout(() => {
+    pinoSalto.style.display = 'none';
+    santa.style.display = 'none';
+    regaloFinal.style.display = 'inline-block';
+  }, 2000);
+});
+
+regaloFinal.addEventListener('click', () => {
+  regaloFinal.style.display = 'none';
+  carta.style.display = 'block';
+});
+</script>
+
+</body>
+</html>
